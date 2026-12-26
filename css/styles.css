@@ -316,12 +316,10 @@ html[data-theme="dark"] .dossier-row { border-bottom-color: #4A4580; }
 }
 .project-link:hover { color: var(--ink); }
 .project-link svg { width: 12px; height: 12px; }
-/* one-screen layout: a short, full-width row, so the text can stay large */
-html[data-layout="all"] .project-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 1.4rem; }
-html[data-layout="all"] .project-wide h3 { grid-column: 1 / -1; }
-html[data-layout="all"] .project-wide p { grid-row: 2 / 4; margin: 0; }
-html[data-layout="all"] .project-wide .project-link { justify-self: start; margin: 0; }
-html[data-layout="all"] .project-wide + .project-soon { display: none; }
+/* one-screen layout: two rows of cards, so lines sit a little closer and the text can stay large */
+html[data-layout="all"] .project-grid { row-gap: 0.5rem; }
+html[data-layout="all"] .project-card p { line-height: 1.38; margin-bottom: 0.4rem; }
+html[data-layout="all"] .stack-groups { gap: 0.25rem; }
 .project-soon {
   flex-direction: row;
   align-items: center;

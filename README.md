@@ -4,14 +4,14 @@
 
 **A pixel-art portfolio that fits on one screen, and a game you can play to get to know me.**
 
-[![Live site](https://img.shields.io/badge/Live_site-aimanski.github.io-4B3AD6?style=for-the-badge)](https://aimanski.github.io)
+[![Live site](https://img.shields.io/badge/Live_site-aimanski.vercel.app-4B3AD6?style=for-the-badge)](https://aimanski.vercel.app)
 
 ![HTML5](https://img.shields.io/badge/HTML5-1C1B29?style=flat-square&logo=html5)
 ![CSS3](https://img.shields.io/badge/CSS3-1C1B29?style=flat-square&logo=css)
 ![JavaScript](https://img.shields.io/badge/JavaScript-1C1B29?style=flat-square&logo=javascript)
 ![No frameworks](https://img.shields.io/badge/frameworks-none-FFC247?style=flat-square)
 
-<a href="https://aimanski.github.io"><img src="assets/readme/portfolio-day.jpg" alt="The portfolio in day mode: photo, about me, projects and tools, all on one screen" width="860"></a>
+<a href="https://aimanski.vercel.app"><img src="assets/readme/portfolio-day.jpg" alt="The portfolio in day mode: photo, about me, projects and tools, all on one screen" width="860"></a>
 
 </div>
 
@@ -75,7 +75,7 @@ There is nothing to install or build.
 git clone https://github.com/Aimanski/Aimanski.github.io.git
 ```
 
-Then open `index.html` in your browser. Everything works except Rintaro, who only answers on the [live site](https://aimanski.github.io).
+Then open `index.html` in your browser. Everything works except Rintaro, who only answers on the [live site](https://aimanski.vercel.app).
 
 ## 📁 What's inside
 
