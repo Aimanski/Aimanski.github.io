@@ -1,0 +1,205 @@
+/* ==========================================================================
+   GAME MODE
+   Sizes are in px on purpose: the page changes the size of 1rem to fit.
+   ========================================================================== */
+
+.game {
+  --paper: #F8E7BD;
+  --paper-dark: #E4C88C;
+  --paper-ink: #35241A;
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  overflow: hidden;
+  background: #15132A;
+  color: var(--ink);
+  font-family: var(--font-read);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.game[hidden], .game [hidden] { display: none; }
+
+.game-canvas { position: absolute; left: 0; top: 0; max-width: none; image-rendering: pixelated; outline: none; touch-action: none; }
+
+/* names and key hints that follow things in the world */
+.game-labels { position: absolute; inset: 0; pointer-events: none; }
+.game-label {
+  position: absolute;
+  left: 0; top: 0;
+  padding: 1px 9px 4px;
+  background: rgba(28, 27, 41, 0.86);
+  color: #FFFFFF;
+  font-family: var(--font-label);
+  font-size: 20px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.game-label.is-prompt { pointer-events: auto; cursor: pointer; background: #FFC247; color: #1C1B29; font-size: 23px; box-shadow: 0 -3px 0 #1C1B29, 0 3px 0 #1C1B29, -3px 0 0 #1C1B29, 3px 0 0 #1C1B29; }
+.game-label kbd { background: #1C1B29; color: #FFFFFF; padding: 0 7px 2px; margin-right: 7px; }
+.game kbd { font-family: var(--font-label); }
+
+.game-banner {
+  position: absolute;
+  left: 50%; top: 84px;
+  transform: translate(-50%, -12px);
+  max-width: calc(100vw - 32px);
+  padding: 4px 22px 10px;
+  background: rgba(28, 27, 41, 0.88);
+  color: #FFFFFF;
+  font-family: var(--font-pixel);
+  font-size: 38px;
+  line-height: 1.05;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s steps(4), transform 0.3s steps(4);
+}
+.game-banner.is-on { opacity: 1; transform: translate(-50%, 0); }
+.game-banner small { display: block; font-family: var(--font-read); font-size: 16px; line-height: 1.4; color: #FFE3A3; }
+
+/* ---------- buttons on top ---------- */
+
+.game-hud { position: absolute; top: 16px; right: 18px; display: flex; gap: 16px; }
+.game-btn {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 8px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: var(--edge);
+}
+.game-btn:hover { background: var(--accent-soft); }
+.game-btn svg { width: 24px; height: 24px; }
+.game-btn kbd { font-size: 17px; background: var(--bg-alt); padding: 1px 6px 3px; }
+
+/* ---------- windows: signs, scrolls, journal ---------- */
+
+.game-shade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 18, 38, 0.6);
+}
+.game-window {
+  width: min(600px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 22px 26px 24px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.55;
+  box-shadow: var(--edge);
+  outline: none;
+}
+.game-window h2 { font-size: 42px; line-height: 1; margin-bottom: 12px; }
+.game-window .place { display: block; font-family: var(--font-label); font-size: 21px; line-height: 1.2; color: var(--accent); margin-bottom: 4px; }
+.game-window p + p { margin-top: 10px; }
+.game-window ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.game-window li { padding: 2px 12px 4px; background: var(--accent-soft); font-weight: 600; }
+
+/* scrolls dropped by monsters */
+.game-window.is-scroll {
+  --edge: 0 -4px 0 0 #7A5230, 0 4px 0 0 #7A5230, -4px 0 0 0 #7A5230, 4px 0 0 0 #7A5230;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-block: 14px solid var(--paper-dark);
+}
+.game-window.is-scroll .place { color: #8A3B12; }
+.game-window.is-scroll li { background: var(--paper-dark); }
+
+.game-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; padding: 4px; }
+.game-actions .btn { margin: 0; min-height: 42px; padding: 2px 16px 6px; font-size: 23px; gap: 10px; }
+.game-actions kbd { font-size: 18px; padding: 0 7px 2px; background: rgba(28, 27, 41, 0.28); }
+.game-actions .btn-ghost kbd { background: var(--bg-alt); }
+
+/* title */
+.game-window.is-title { width: min(680px, 100%); }
+.game-window.is-title h2 { font-size: clamp(46px, 9vw, 68px); }
+.game-keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: center; margin-top: 18px; }
+.game-keys dt { display: flex; gap: 6px; }
+.game-keys dd { margin: 0; }
+.game-keys kbd { min-width: 32px; padding: 1px 9px 4px; font-size: 20px; line-height: 1.2; text-align: center; background: var(--bg-alt); border: 2px solid var(--line); }
+
+/* journal */
+.game-window.is-journal { width: min(1080px, 100%); }
+.game-journal { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.game-journal button {
+  width: 100%;
+  padding: 6px 12px 8px;
+  border: 0;
+  text-align: left;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 22px;
+  line-height: 1.1;
+}
+.game-journal button:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); }
+.game-journal button:disabled { background: var(--bg-alt); color: var(--muted); cursor: default; }
+.game-journal small { display: block; font-family: var(--font-read); font-size: 15px; line-height: 1.35; margin-top: 2px; }
+
+/* ---------- touch buttons ---------- */
+
+.game-touch { display: none; }
+.game.is-touch .game-touch {
+  position: absolute;
+  left: 0; right: 0; bottom: 22px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.game-touch div { display: flex; gap: 14px; }
+.game-touch button {
+  width: 60px; height: 60px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 32px;
+  box-shadow: var(--edge);
+  pointer-events: auto;
+  touch-action: none;
+}
+.game-touch button.is-down { background: var(--accent); color: var(--accent-ink); }
+.game-touch .touch-use { opacity: 0.45; }
+.game-touch .touch-use.is-ready { opacity: 1; background: #FFC247; color: #1C1B29; }
+.game-touch svg { width: 36px; height: 36px; }
+.game.is-touch :is(.game-btn, .btn) kbd { display: none; }
+.game-keys svg { width: 22px; height: 22px; display: block; }
+
+/* phones held sideways */
+@media (max-height: 480px) {
+  .game-banner { top: 64px; font-size: 30px; }
+  .game-window { padding: 14px 20px 16px; font-size: 17px; line-height: 1.45; }
+  .game-window h2, .game-window.is-title h2 { font-size: 34px; margin-bottom: 6px; }
+  .game-actions { margin-top: 12px; }
+  .game-keys { grid-template-columns: auto 1fr auto 1fr; margin-top: 10px; }
+  .game-shade { padding: 10px; }
+}
+
+@media (max-width: 560px) {
+  .game-hud { left: 14px; right: 14px; top: 44px; justify-content: space-between; gap: 10px; }
+  .game-banner { top: 104px; font-size: 32px; width: max-content; }
+  .game-window { padding: 18px; font-size: 17px; }
+  .game-window h2 { font-size: 36px; }
+  .game-journal { grid-template-columns: 1fr 1fr; }
+  .game-journal button:not(:disabled) small { display: none; }
+  .game-label:not(.is-prompt) { font-size: 18px; padding: 1px 6px 3px; }
+  .game-touch div { gap: 10px; }
+  .game-touch button { width: 54px; height: 54px; }
+}
