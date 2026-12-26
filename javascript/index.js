@@ -26,66 +26,69 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---------- nav scroll state ---------- */
-  const nav = document.getElementById('nav');
-  const onScroll = () => {
-    nav.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  /* ---------- one-screen layout ----------
+     Big windows show every section at once. Small ones show one section at a
+     time, picked with the tabs. The page itself never scrolls. */
+  const tabs = document.getElementById('tabs');
+  const screenEl = document.getElementById('screen');
+  const views = [...document.querySelectorAll('.view')];
+  const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 540px)');
 
-  /* ---------- mobile nav toggle ---------- */
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-
-  const closeMenu = () => {
-    navToggle.classList.remove('is-open');
-    navLinks.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  };
-
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('is-open');
-    navToggle.classList.toggle('is-open', isOpen);
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  /* ---------- active link on scroll ---------- */
-  const sections = document.querySelectorAll('main section[id]');
-  const linkMap = new Map();
-  navLinks.querySelectorAll('a').forEach(a => {
-    linkMap.set(a.getAttribute('href').slice(1), a);
-  });
-
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const link = linkMap.get(entry.target.id);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        linkMap.forEach(l => l.classList.remove('is-active'));
-        link.classList.add('is-active');
-      }
+  const showView = (id) => {
+    if (!views.some(v => v.id === id)) id = 'home';
+    views.forEach(v => v.classList.toggle('is-current', v.id === id));
+    tabs.querySelectorAll('a').forEach(a => {
+      if (a.hash === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  };
 
-  sections.forEach(section => sectionObserver.observe(section));
+  const overflows = () => [...screenEl.querySelectorAll('.col, .hero, .panel-body')]
+    .some(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
 
-  /* ---------- reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
+  /* use the biggest text size where nothing is cut off */
+  const largestFit = (min, max) => {
+    let best = 0;
+    for (let size = max; size >= min; size -= 0.25) {
+      root.style.fontSize = size + 'px';
+      if (!overflows()) { best = size; break; }
+    }
+    return best;
+  };
+
+  const fit = () => {
+    root.classList.add('is-measuring');
+    root.dataset.layout = roomy.matches ? 'all' : 'tabs';
+    if (roomy.matches && !largestFit(13, 24)) root.dataset.layout = 'tabs';
+    if (root.dataset.layout === 'tabs') {
+      /* one size for every tab, so text does not jump when switching */
+      const current = views.find(v => v.classList.contains('is-current')).id;
+      let size = 18;
+      views.forEach(v => { showView(v.id); size = Math.min(size, largestFit(13, size) || 13); });
+      root.style.fontSize = size + 'px';
+      showView(current);
+    }
+    root.classList.remove('is-measuring');
+    window.dispatchEvent(new Event('layoutready'));
+  };
+
+  document.querySelectorAll('.tabs a, .hero-actions a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      showView(a.hash.slice(1));
+      history.replaceState(null, '', a.hash);
+      window.dispatchEvent(new Event('layoutready'));
     });
-  }, { threshold: 0.15 });
+  });
 
-  revealEls.forEach(el => revealObserver.observe(el));
+  showView(location.hash.slice(1));
+  fit();
+  let fitTimer;
+  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 80); });
+  if (document.fonts) {
+    document.fonts.ready.then(fit);
+    document.fonts.addEventListener('loadingdone', fit);
+  }
 
   /* ---------- chatbot ---------- */
   const chatbot = document.getElementById('chatbot');
@@ -101,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatbotToggle.addEventListener('click', () => {
       const isOpen = chatbot.classList.toggle('is-open');
       chatbotToggle.setAttribute('aria-expanded', String(isOpen));
-      if (isOpen) chatbotInput.focus();
+      if (isOpen) chatbotInput.focus({ preventScroll: true });
     });
 
     const fallbackReply = "I'm having trouble reaching my AI brain right now — please try again in a moment, or reach out directly at aimanumparabalang@gmail.com.";
@@ -127,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
           chatbotInput.disabled = false;
           chatbotSendBtn.disabled = false;
           chatbotSendBtn.classList.remove('is-cooldown');
-          chatbotSendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+          chatbotSendBtn.innerHTML = '<svg aria-hidden="true"><use href="#i-send"/></svg>';
           chatbotInput.focus();
         } else {
           chatbotSendBtn.textContent = remaining;
@@ -179,7 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
         addMessage(reply, 'bot');
       } catch (err) {
         typingEl.remove();
-        addMessage(fallbackReply, 'bot');
+        /* the chat server only answers the live site, so say so on a copy opened from this computer */
+        const localCopy = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+        addMessage(localCopy ? 'This is a local copy of the portfolio, and I can only answer on the live site: https://aimanski.github.io' : fallbackReply, 'bot');
       }
     };
 

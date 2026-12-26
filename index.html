@@ -9,161 +9,163 @@
     var stored = localStorage.getItem('theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    var roomy = window.matchMedia('(min-width: 1000px) and (min-height: 540px)').matches;
+    document.documentElement.setAttribute('data-layout', roomy ? 'all' : 'tabs');
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&family=Atkinson+Hyperlegible+Next:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/game.css">
 </head>
 <body>
 
-<nav class="nav" id="nav">
-  <a href="#home" class="nav-id"><span class="dot"></span>Aiman Balang</a>
-  <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </button>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+<!-- PIXEL ICONS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pad" viewBox="0 0 12 12"><path d="M2 2h8v1h-8zM1 3h10v1h-10zM0 4h2v1h-2zM3 4h4v1h-4zM8 4h1v1h-1zM10 4h2v1h-2zM0 5h1v1h-1zM4 5h2v1h-2zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM0 6h2v1h-2zM3 6h4v1h-4zM8 6h1v1h-1zM10 6h2v1h-2zM0 7h12v1h-12zM0 8h12v1h-12zM0 9h4v1h-4zM8 9h4v1h-4zM1 10h2v1h-2zM9 10h2v1h-2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 12 12"><path d="M1 1h5v1h-5zM7 1h5v1h-5zM1 2h5v1h-5zM7 2h5v1h-5zM1 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM1 4h5v1h-5zM7 4h5v1h-5zM1 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM1 6h5v1h-5zM7 6h5v1h-5zM1 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM1 8h5v1h-5zM7 8h5v1h-5zM1 9h5v1h-5zM7 9h5v1h-5zM2 10h9v1h-9z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 12 12"><path d="M5 1h2v1h-2zM4 2h3v1h-3zM10 2h1v1h-1zM3 3h4v1h-4zM8 3h1v1h-1zM11 3h1v1h-1zM1 4h6v1h-6zM9 4h1v1h-1zM11 4h1v1h-1zM1 5h6v1h-6zM9 5h1v1h-1zM11 5h1v1h-1zM1 6h6v1h-6zM9 6h1v1h-1zM11 6h1v1h-1zM1 7h6v1h-6zM9 7h1v1h-1zM11 7h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM11 8h1v1h-1zM4 9h3v1h-3zM10 9h1v1h-1zM5 10h2v1h-2z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 12 12"><path d="M5 1h2v1h-2zM4 2h3v1h-3zM3 3h4v1h-4zM8 3h1v1h-1zM11 3h1v1h-1zM1 4h6v1h-6zM8 4h1v1h-1zM11 4h1v1h-1zM1 5h6v1h-6zM9 5h2v1h-2zM1 6h6v1h-6zM9 6h2v1h-2zM1 7h6v1h-6zM8 7h1v1h-1zM11 7h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM11 8h1v1h-1zM4 9h3v1h-3zM5 10h2v1h-2z"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 12 12"><path d="M9 0h3v1h-3zM8 1h4v1h-4zM7 2h4v1h-4zM6 3h4v1h-4zM5 4h4v1h-4zM1 5h1v1h-1zM4 5h4v1h-4zM1 6h2v1h-2zM4 6h3v1h-3zM2 7h4v1h-4zM3 8h3v1h-3zM2 9h2v1h-2zM5 9h2v1h-2zM1 10h2v1h-2zM6 10h2v1h-2zM0 11h2v1h-2z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12"><path d="M5 1h2v1h-2zM4 2h4v1h-4zM3 3h6v1h-6zM2 4h8v1h-8zM1 5h10v1h-10zM4 6h4v1h-4zM4 7h4v1h-4zM4 8h4v1h-4zM4 9h4v1h-4zM4 10h4v1h-4z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 12 12"><path d="M4 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h4v1h-4zM11 6h1v1h-1zM0 7h5v1h-5zM10 7h2v1h-2zM1 8h5v1h-5zM8 8h3v1h-3zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 12 12"><path d="M5 0h2v1h-2zM1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM4 3h4v1h-4zM3 4h6v1h-6zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h2v1h-2zM3 6h6v1h-6zM10 6h2v1h-2zM3 7h6v1h-6zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM5 10h2v1h-2zM10 10h1v1h-1zM5 11h2v1h-2z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 12 12"><path d="M6 0h4v1h-4zM5 1h5v1h-5zM5 2h3v1h-3zM5 3h3v1h-3zM3 4h7v1h-7zM3 5h7v1h-7zM5 6h3v1h-3zM5 7h3v1h-3zM5 8h3v1h-3zM5 9h3v1h-3zM5 10h3v1h-3zM5 11h3v1h-3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 12 12"><path d="M0 1h12v1h-12zM0 2h2v1h-2zM10 2h2v1h-2zM0 3h1v1h-1zM2 3h2v1h-2zM8 3h2v1h-2zM11 3h1v1h-1zM0 4h1v1h-1zM3 4h2v1h-2zM7 4h2v1h-2zM11 4h1v1h-1zM0 5h1v1h-1zM4 5h4v1h-4zM11 5h1v1h-1zM0 6h1v1h-1zM5 6h2v1h-2zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h12v1h-12z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 12 12"><path d="M1 1h2v1h-2zM9 1h2v1h-2zM1 2h3v1h-3zM8 2h3v1h-3zM1 3h10v1h-10zM0 4h12v1h-12zM0 5h2v1h-2zM4 5h4v1h-4zM10 5h2v1h-2zM0 6h2v1h-2zM4 6h4v1h-4zM10 6h2v1h-2zM0 7h12v1h-12zM0 8h4v1h-4zM8 8h4v1h-4zM1 9h10v1h-10zM3 10h6v1h-6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 12 12"><path d="M3 1h8v1h-8zM3 2h8v1h-8zM7 3h4v1h-4zM6 4h5v1h-5zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h3v1h-3zM9 6h2v1h-2zM3 7h3v1h-3zM9 7h2v1h-2zM2 8h3v1h-3zM9 8h2v1h-2zM1 9h3v1h-3zM2 10h1v1h-1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 12 12"><path d="M1 0h10v1h-10zM0 1h12v1h-12zM0 2h12v1h-12zM0 3h12v1h-12zM0 4h2v1h-2zM4 4h1v1h-1zM7 4h1v1h-1zM10 4h2v1h-2zM0 5h2v1h-2zM4 5h1v1h-1zM7 5h1v1h-1zM10 5h2v1h-2zM0 6h12v1h-12zM0 7h12v1h-12zM1 8h10v1h-10zM2 9h3v1h-3zM2 10h2v1h-2zM2 11h1v1h-1z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 12 12"><path d="M1 1h2v1h-2zM9 1h2v1h-2zM1 2h3v1h-3zM8 2h3v1h-3zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM4 6h4v1h-4zM3 7h6v1h-6zM2 8h3v1h-3zM7 8h3v1h-3zM1 9h3v1h-3zM8 9h3v1h-3zM1 10h2v1h-2zM9 10h2v1h-2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 12 12"><path d="M0 1h2v1h-2zM0 2h4v1h-4zM1 3h5v1h-5zM1 4h8v1h-8zM2 5h10v1h-10zM2 6h10v1h-10zM1 7h8v1h-8zM1 8h5v1h-5zM0 9h4v1h-4zM0 10h2v1h-2z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 12 12"><path d="M3 0h2v1h-2zM3 1h3v1h-3zM4 2h3v1h-3zM5 3h3v1h-3zM6 4h3v1h-3zM7 5h3v1h-3zM7 6h3v1h-3zM6 7h3v1h-3zM5 8h3v1h-3zM4 9h3v1h-3zM3 10h3v1h-3zM3 11h2v1h-2z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 12 12"><path d="M7 0h2v1h-2zM6 1h3v1h-3zM5 2h3v1h-3zM4 3h3v1h-3zM3 4h3v1h-3zM2 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM5 9h3v1h-3zM6 10h3v1h-3zM7 11h2v1h-2z"/></symbol>
+</svg>
+
+<canvas class="scene" id="scene" aria-hidden="true"></canvas>
+
+<!-- Tabs: only shown on small screens, where one section is shown at a time -->
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#stack">Stack</a>
+  <a href="#contact">Contact</a>
 </nav>
 
-<ul class="nav-links" id="navLinks">
-  <li><a href="#home">Home</a></li>
-  <li><a href="#about">About</a></li>
-  <li><a href="#projects">Projects</a></li>
-  <li><a href="#stack">Stack</a></li>
-  <li><a href="#contact">Contact</a></li>
-</ul>
+<main class="screen" id="screen">
 
-<main>
-
-  <!-- HERO -->
-  <section class="hero wrap" id="home">
-    <div class="hero-copy">
-      <span class="eyebrow">My Portfolio / 2026</span>
-      <h1>Aiman Balang,<br><span class="accent-italic">aspiring<br></span>Web Developer.</h1>
+  <div class="col">
+    <!-- HOME -->
+    <section class="hero view" id="home">
+      <div class="hero-top">
+        <div class="avatar-frame">
+          <div class="avatar-blob">
+            <img src="assets/images/myAvatar.jpg" alt="Aiman Balang" class="avatar-img avatar-img-light">
+            <img src="assets/images/myAvatarSleeping.jpg" alt="Aiman Balang sleeping" class="avatar-img avatar-img-dark">
+          </div>
+        </div>
+        <div class="hero-side" id="heroSide">
+          <span class="eyebrow">My Portfolio / 2026</span>
+          <div class="hero-buttons">
+            <button class="btn game-start" id="gameStart"><svg aria-hidden="true"><use href="#i-pad"/></svg>Game Mode</button>
+            <button id="viewResumeBtn" class="btn btn-primary">View Resume</button>
+          </div>
+        <div class="social-row" aria-label="Social links">
+          <a href="https://www.facebook.com/Aimannapogi" aria-label="Facebook">
+          <svg aria-hidden="true"><use href="#i-facebook"/></svg>
+          </a>
+          <a href="mailto:aimanumparabalang@gmail.com" aria-label="Gmail">
+          <svg aria-hidden="true"><use href="#i-mail"/></svg>
+          </a>
+          <a href="https://github.com/Aimanski" aria-label="GitHub">
+          <svg aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+        </div>
+        </div>
+      </div>
+      <h1>Aiman Balang,<span class="role"><span class="accent-italic">aspiring</span> Web Developer.</span></h1>
       <p class="lead">I'm Aiman Balang, 4th Year College in the Philippines. I develop Website, Mobile Application, and Other related projects.</p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#projects" class="btn btn-ghost">View projects</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
-        <button id="viewResumeBtn" class="btn btn-ghost">View Resume</button>
       </div>
-      <div class="social-row" aria-label="Social links">
-        <a href="https://www.facebook.com/Aimannapogi" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="mailto:aimanumparabalang@gmail.com" aria-label="Gmail">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 6 9 7 9-7"/></svg>
-        </a>
-        <a href="https://github.com/Aimanski" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-        </a>
-      </div>
-    </div>
+    </section>
 
-    <div class="avatar-frame">
-      <div class="avatar-blob">
-        <img src="assets/images/myAvatar.jpg" alt="Aiman Balang" class="avatar-img avatar-img-light">
-        <img src="assets/images/myAvatarSleeping.jpg" alt="Aiman Balang sleeping" class="avatar-img avatar-img-dark">
+    <!-- CONTACT -->
+    <section class="panel panel-dark view" id="contact">
+      <div class="panel-body">
+        <h2>Let's build something UNIQUE.</h2>
+        <a href="mailto:aimanumparabalang@gmail.com" class="mail">aimanumparabalang@gmail.com</a>
+        <div class="social-row" aria-label="Social links">
+          <a href="https://www.facebook.com/Aimannapogi" aria-label="Facebook">
+          <svg aria-hidden="true"><use href="#i-facebook"/></svg>
+          </a>
+          <a href="mailto:aimanumparabalang@gmail.com" aria-label="Gmail">
+          <svg aria-hidden="true"><use href="#i-mail"/></svg>
+          </a>
+          <a href="https://github.com/Aimanski" aria-label="GitHub">
+          <svg aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+        </div>
       </div>
-      <div class="avatar-status"><span class="dot"></span>Looking for Internship</div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- ABOUT -->
-  <section class="section wrap" id="about">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">01 — About</span>
-        <h2>A little <span class="accent-italic">about</span> me.</h2>
-      </div>
-      <p class="desc">Know more things about me.</p>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-text reveal">
+  <div class="col">
+    <!-- ABOUT -->
+    <section class="panel view" id="about">
+      <header class="panel-bar"><h2>A little <span class="accent-italic">about</span> me.</h2><span>01</span></header>
+      <div class="panel-body">
+      <div class="about-text">
         <p>Hi, I'm Aiman Balang from Caloocan City, Metro Manila, Philippines. I am currently studying Information Systems at La Concepcion College. While my program covers both technical and business aspects, I am more focused on software development and building strong programming skills.</p>
         <p>My goal is to become a professional Web Developer. I’m passionate about writing clean code, solving problems, and creating reliable applications. I’m committed to continuous learning and excited to grow in the tech industry.</p>
       </div>
-      <div class="dossier reveal">
+      <div class="dossier">
         <div class="dossier-row"><span class="key">Location</span><span class="val">Caloocan City, Metro Manila, Philippines</span></div>
         <div class="dossier-row"><span class="key">Focus</span><span class="val">Software related Projects</span></div>
         <div class="dossier-row"><span class="key">Currently</span><span class="val">Building personal projects</span></div>
         <div class="dossier-row"><span class="key">Experience</span><span class="val">Doing programming for almost 4 years</span></div>
         <div class="dossier-row"><span class="key">Interests</span><span class="val">Programming, Movies, Gaming, Anime</span></div>
       </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section wrap" id="projects">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">02 — Projects</span>
-        <h2>Selected <span class="accent-italic">work</span>.</h2>
       </div>
-      <p class="desc">Explore the project i build.</p>
-    </div>
+    </section>
+  </div>
 
-    <div class="project-grid">
-
-      <article class="project-card reveal">
-        <span class="code">PRJ-01</span>
-        <h3>Rentopservices</h3>
-        <p>RentopServices is a hotel booking and reservation website designed to provide users with a convenient and secure way to search for accommodations, make reservations, and complete online payments.</p>
-        <div class="tag-row"><span class="tag">Wordpress</span><span class="tag">Elementor</span><span class="tag">Motopress</span><span class="tag">Stripe</span><span class="tag">Paypal</span></div>
-        <a href="https://www.rentopservices.com/" class="project-link">View project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-      </article>
-
-      <article class="project-card reveal">
-        <span class="code">PRJ-02</span>
-        <h3>WeighApp</h3>
-        <p>WeighApp is a Mobile application, for tracking daily Calorie intake and Meal plan recommendations</p>
-        <div class="tag-row"><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Javascript</span><span class="tag">Expo</span><span class="tag">React Native</span></div>
-        <a href="https://weighapp.netlify.app/" class="project-link">View project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-      </article>
-
-      <article class="project-card reveal">
-        <span class="code">PRJ-03</span>
-        <h3>Coming Soon...</h3>
-        <p>Soon...</p>
-        <div class="tag-row"><span class="tag">Soon</span><span class="tag">Soon</span></div>
-        <a href="#" class="project-link">View project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-      </article>
-
-      <article class="project-card reveal">
-        <span class="code">PRJ-04</span>
-        <h3>Coming Soon...</h3>
-        <p>Soon...</p>
-        <div class="tag-row"><span class="tag">Soon</span><span class="tag">Soon</span></div>
-        <a href="#" class="project-link">View project
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- TECH STACK -->
-  <section class="section wrap" id="stack">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">03 — Stack</span>
-        <h2>Tools I <span class="accent-italic">reach</span> for.</h2>
+  <div class="col">
+    <!-- PROJECTS -->
+    <section class="panel view" id="projects">
+      <header class="panel-bar"><h2>Selected <span class="accent-italic">work</span>.</h2><span>02</span></header>
+      <div class="panel-body">
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="code">PRJ-01</span>
+            <h3>Rentopservices</h3>
+            <p>RentopServices is a hotel booking and reservation website designed to provide users with a convenient and secure way to search for accommodations, make reservations, and complete online payments.</p>
+            <div class="tag-row"><span class="tag">Wordpress</span><span class="tag">Elementor</span><span class="tag">Motopress</span><span class="tag">Stripe</span><span class="tag">Paypal</span></div>
+            <a href="https://www.rentopservices.com/" class="project-link">View project
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </article>
+          <article class="project-card">
+            <span class="code">PRJ-02</span>
+            <h3>WeighApp</h3>
+            <p>WeighApp is a Mobile application, for tracking daily Calorie intake and Meal plan recommendations</p>
+            <div class="tag-row"><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Javascript</span><span class="tag">Expo</span><span class="tag">React Native</span></div>
+            <a href="https://weighapp.netlify.app/" class="project-link">View project
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </article>
+          <article class="project-card project-soon"><span class="code">PRJ-03</span><h3>Coming Soon...</h3></article>
+          <article class="project-card project-soon"><span class="code">PRJ-04</span><h3>Coming Soon...</h3></article>
+        </div>
       </div>
-      <p class="desc">These are the tools that I'm Using or Interested.</p>
-    </div>
+    </section>
 
-    <div class="stack-groups reveal">
+    <!-- TECH STACK -->
+    <section class="panel view" id="stack">
+      <header class="panel-bar"><h2>Tools I <span class="accent-italic">reach</span> for.</h2><span>03</span></header>
+      <div class="panel-body">
+    <div class="stack-groups">
       <div>
         <span class="stack-group-label">Languages</span>
         <div class="pill-row">
@@ -171,59 +173,39 @@
         </div>
       </div>
       <div>
-        <span class="stack-group-label">Frameworks &amp; Libraries</span>
+        <span class="stack-group-label">Frameworks<br>&amp; Libraries</span>
         <div class="pill-row">
           <span class="pill">React Native</span><span class="pill">React</span><span class="pill">Bootstrap</span><span class="pill">Vue</span>
         </div>
       </div>
       <div>
-        <span class="stack-group-label">Tools &amp; Platforms</span>
+        <span class="stack-group-label">Tools<br>&amp; Platforms</span>
         <div class="pill-row">
           <span class="pill">VS Code</span><span class="pill">Trae</span><span class="pill">GitHub</span><span class="pill">Claude</span><span class="pill">Expo Go</span>
         </div>
       </div>
     </div>
-
-    <div class="marquee reveal">
-      <div class="marquee-track" id="marqueeTrack">
-        <span>VS Code</span><span>Trae</span><span>GitHub</span><span>Claude</span><span>Expo Go</span>
-        <span>VS Code</span><span>Trae</span><span>GitHub</span><span>Claude</span><span>Expo Go</span>
       </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section wrap" id="contact">
-    <div class="contact-section reveal">
-      <span class="eyebrow">04 — Contact</span>
-      <h2>Let's build<br>something UNIQUE.</h2>
-      <a href="mailto:aimanumparabalang@gmail.com" class="mail">aimanumparabalang@gmail.com</a>
-      <div class="social-row" aria-label="Social links">
-        <a href="https://www.facebook.com/Aimannapogi" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="mailto:aimanumparabalang@gmail.com" aria-label="Gmail">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 6 9 7 9-7"/></svg>
-        </a>
-        <a href="https://github.com/Aimanski" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
 </main>
 
-<footer class="wrap">
+<footer>
   <span>© <span id="year"></span> Aiman Balang. All rights reserved.</span>
-  <span>Built with Heart &amp; Passion.</span>
+  <span class="footer-extra">Built with Heart &amp; Passion.</span>
 </footer>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+  <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+  <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
 
 <!-- CHATBOT -->
 <div class="chatbot" id="chatbot">
   <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chat" aria-expanded="false">
-    <svg class="chatbot-icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <svg class="chatbot-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <svg class="chatbot-icon-chat" aria-hidden="true"><use href="#i-chat"/></svg>
+    <svg class="chatbot-icon-close" aria-hidden="true"><use href="#i-close"/></svg>
   </button>
 
   <div class="chatbot-panel" id="chatbotPanel">
@@ -246,17 +228,48 @@
     <form class="chatbot-input-row" id="chatbotForm">
       <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Type a question..." autocomplete="off" aria-label="Type a question">
       <button type="submit" class="chatbot-send" aria-label="Send">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        <svg aria-hidden="true"><use href="#i-send"/></svg>
       </button>
     </form>
   </div>
+</div>
+
+<!-- GAME MODE -->
+<div class="game" id="game" role="dialog" aria-modal="true" aria-label="Game Mode" hidden>
+  <canvas class="game-canvas" id="gameCanvas" tabindex="-1"></canvas>
+  <div class="game-labels" id="gameLabels" aria-hidden="true"></div>
+  <div class="game-banner" id="gameBanner" aria-live="polite"></div>
+
+  <div class="game-hud">
+    <button class="game-btn game-count" id="gameJournalBtn" aria-label="Open journal"><svg aria-hidden="true"><use href="#i-book"/></svg><span id="gameCount">0/16</span><kbd>Q</kbd></button>
+    <button class="game-btn" id="gameSound" aria-label="Sound" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+    <button class="game-btn" id="gameTheme" aria-label="Switch day and night"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="game-btn" id="gameExit" aria-label="Exit game"><svg aria-hidden="true"><use href="#i-close"/></svg><span>Exit</span></button>
+  </div>
+
+  <div class="game-touch" id="gameTouch">
+    <div>
+      <button data-key="left" aria-label="Left"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button data-key="right" aria-label="Right"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div>
+      <button data-key="use" class="touch-use" aria-label="Use">E</button>
+      <button data-key="hit" aria-label="Attack"><svg aria-hidden="true"><use href="#i-sword"/></svg></button>
+      <button data-key="jump" aria-label="Jump"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+    </div>
+  </div>
+
+  <div class="game-shade" id="gameShade" hidden>
+    <div class="game-window" id="gameWindow"></div>
+  </div>
+  <button class="project-gallery-trigger" id="weighappGallery" data-gallery="weighapp" hidden>WeighApp screenshots</button>
 </div>
 
 <!-- RESUME MODAL -->
 <div id="resumeModal" class="resume-modal">
   <div class="resume-modal-content">
     <button id="closeResumeModal" class="resume-close-btn" aria-label="Close resume">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
     </button>
     <img src="assets/images/resume.jpg" alt="Aiman Balang Resume" class="resume-image">
   </div>
@@ -266,7 +279,7 @@
 <div id="galleryModal" class="gallery-modal">
   <div class="gallery-modal-content">
     <button id="closeGalleryModal" class="resume-close-btn" aria-label="Close gallery">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
     </button>
 
     <div class="gallery-image-wrap">
@@ -278,10 +291,10 @@
 
     <div class="gallery-controls">
       <button id="galleryPrev" class="gallery-nav" aria-label="Previous screenshot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <svg aria-hidden="true"><use href="#i-left"/></svg>
       </button>
       <button id="galleryNext" class="gallery-nav" aria-label="Next screenshot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        <svg aria-hidden="true"><use href="#i-right"/></svg>
       </button>
     </div>
 
@@ -290,5 +303,7 @@
 </div>
 
 <script src="javascript/index.js"></script>
+<script src="javascript/scene.js"></script>
+<script src="javascript/game.js"></script>
 </body>
 </html>
