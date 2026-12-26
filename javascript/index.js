@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typingEl.remove();
         /* the chat server only answers the live site, so say so on a copy opened from this computer */
         const localCopy = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-        addMessage(localCopy ? 'This is a local copy of the portfolio, and I can only answer on the live site: https://aimanski.github.io' : fallbackReply, 'bot');
+        addMessage(localCopy ? 'This is a local copy of the portfolio, and I can only answer on the live site: https://aimanski.vercel.app' : fallbackReply, 'bot');
       }
     };
 
