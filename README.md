@@ -17,7 +17,7 @@
 
 ## 👋 Hi, I'm Aiman
 
-I'm a 4th year Information Systems student at La Concepcion College in the Philippines, and an aspiring web developer. I build websites, mobile applications, and other related projects.
+I'm a 4th year Information Systems student at La Concepcion College in the Philippines, and an aspiring software developer. I build websites, mobile applications, and other related projects.
 
 This is my portfolio. You can read it like a normal page, or press **Game Mode** and explore it.
 
