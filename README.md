@@ -82,6 +82,7 @@ Then open `index.html` in your browser. Everything works except Rintaro, who onl
 
 ```text
 ├── index.html            the page
+├── clients/index.html    the page for businesses, at /clients
 ├── css/
 │   ├── styles.css        page design and layout
 │   └── game.css          Game Mode windows and buttons
