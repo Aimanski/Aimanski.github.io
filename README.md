@@ -25,7 +25,7 @@ This is my portfolio. You can read it like a normal page, or press **Game Mode**
 
 <img src="assets/readme/game-road.jpg" alt="Game Mode: the hero walking past a sign towards Aiman's House" width="860">
 
-The whole portfolio becomes a small side-scrolling adventure. There are **17 things to find out about me**, and a journal keeps track of them.
+The whole portfolio becomes a small side-scrolling adventure. There are **18 things to find out about me**, and a journal keeps track of them.
 
 | Place | What's there |
 |---|---|
@@ -66,6 +66,7 @@ The whole portfolio becomes a small side-scrolling adventure. There are **17 thi
 | [**Rentopservices**](https://www.rentopservices.com/) | A hotel booking and reservation website with online payments | Wordpress, Elementor, Motopress, Stripe, Paypal |
 | [**WeighApp**](https://weighapp.netlify.app/) | A mobile app for tracking daily calorie intake, with meal plan recommendations | TypeScript, Supabase, JavaScript, Expo, React Native |
 | [**Saltline Stays**](https://saltline-stays.vercel.app/) | A direct booking website for vacation rentals, with a database that blocks double bookings ([code](https://github.com/Aimanski/saltline-stays)) | Next.js, React, TypeScript, PostgreSQL |
+| [**Loadout**](https://loadout-eta-three.vercel.app/) | My own app store for browser games and Android apps, with a private studio for uploading them ([code](https://github.com/Aimanski/loadout)) | Next.js, React, TypeScript, PostgreSQL |
 
 ## 🚀 Run it on your computer
 
