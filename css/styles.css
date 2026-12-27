@@ -289,6 +289,8 @@ html[data-theme="dark"] .dossier-row { border-bottom-color: #4A4580; }
 .help-list h3 { margin: 0 0 0.1rem; font-size: 1.7rem; line-height: 1.1; color: var(--accent); }
 .help-list p { color: var(--ink-soft); line-height: 1.4; }
 
+.proof { font-weight: 600; color: var(--accent); }
+
 /* ---------- projects ---------- */
 
 /* the title bar and every project are separate boxes, with the background showing between them */
