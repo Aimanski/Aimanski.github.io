@@ -211,6 +211,7 @@ input:focus-visible,
 .hero .eyebrow { color: var(--ink); line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
 .hero h1 { font-size: 3.9rem; line-height: 0.95; }
 .hero h1 .role { display: block; font-size: 2.1rem; line-height: 1.1; }
+.hero h1.pitch { font-size: 3.2rem; line-height: 1; }
 .hero .lead { font-size: 1.05rem; color: var(--ink); }
 
 .social-row { display: flex; gap: 12px; padding: var(--px); }
@@ -257,6 +258,9 @@ html[data-theme="dark"] .avatar-img-dark { visibility: visible; }
 .panel-dark h2 { font-size: 2rem; line-height: 1.05; }
 .mail { font-size: 1.05rem; color: var(--panel-amber); border-bottom: 3px solid currentColor; overflow-wrap: anywhere; }
 .mail:hover { color: var(--panel-text); }
+.client-link { display: inline-flex; align-items: center; gap: 0.5em; }
+.client-link:hover { color: var(--panel-amber); }
+.client-link svg { width: 12px; height: 12px; flex-shrink: 0; }
 .panel-dark .social-row a { background: #2C2950; color: var(--panel-text); }
 .panel-dark .social-row a:hover { background: var(--panel-amber); color: var(--panel-bg); }
 
@@ -279,6 +283,11 @@ html[data-theme="dark"] .avatar-img-dark { visibility: visible; }
 html[data-theme="dark"] .dossier-row { border-bottom-color: #4A4580; }
 .dossier-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .dossier-row .key { font-family: var(--font-label); font-size: 1.35rem; line-height: 1; color: var(--accent); }
+
+/* client page: what I can do for a business */
+.help-list { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.help-list h3 { margin: 0 0 0.1rem; font-size: 1.7rem; line-height: 1.1; color: var(--accent); }
+.help-list p { color: var(--ink-soft); line-height: 1.4; }
 
 /* ---------- projects ---------- */
 
