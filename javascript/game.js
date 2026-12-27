@@ -13,9 +13,9 @@
   const EMAIL = 'aimanumparabalang@gmail.com';
   const FACTS = {
     location: { place: 'Wooden sign', where: 'Next to the house', title: 'Where I live', text: ['I live in Caloocan City, Metro Manila, Philippines.'] },
-    hello: { place: "Aiman's House", where: "Someone in Aiman's House", title: 'Hi, I\'m Aiman!', text: ['I\'m Aiman Balang, a 4th year college student in the Philippines and an aspiring web developer.', 'I develop websites, mobile applications, and other related projects. Feel free to look around my house!'] },
+    hello: { place: "Aiman's House", where: "Someone in Aiman's House", title: 'Hi, I\'m Aiman!', text: ['I\'m Aiman Balang, a 4th year college student in the Philippines and an aspiring software developer.', 'I develop websites, mobile applications, and other related projects. Feel free to look around my house!'] },
     study: { place: 'Bookshelf', where: "Books in Aiman's House", title: 'What I study', text: ['I\'m studying Information Systems at La Concepcion College.', 'My program covers both the technical and the business side, but I focus more on software development and building strong programming skills.'] },
-    goal: { place: 'Computer', where: "A desk in Aiman's House", title: 'My goal', text: ['My goal is to become a professional web developer.', 'I\'m committed to continuous learning and excited to grow in the tech industry.'] },
+    goal: { place: 'Computer', where: "A desk in Aiman's House", title: 'My goal', text: ['My goal is to become a professional software developer.', 'I\'m committed to continuous learning and excited to grow in the tech industry.'] },
     interests: { place: 'Game corner', where: "A TV in Aiman's House", title: 'What I enjoy', text: ['When I\'m not studying, you can find me with one of these:'], list: ['Programming', 'Movies', 'Gaming', 'Anime'] },
     resume: { place: 'Resume', where: "A table in Aiman's House", title: 'My resume', text: ['You found my resume! It has my skills, experience and education on one page.'], actions: [{ label: 'View Resume', run: () => $('viewResumeBtn').click() }] },
     languages: { place: 'Scroll from a Slime', where: 'A green slime in Slime Meadow', title: 'Languages I use', text: ['These are the languages I write code with:'], list: ['TypeScript', 'JavaScript', 'Java', 'PHP', 'MySQL', 'C++'] },
