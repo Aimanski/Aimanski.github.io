@@ -297,8 +297,10 @@ html[data-theme="dark"] .dossier-row { border-bottom-color: #4A4580; }
   background: var(--ink);
   color: var(--bg);
   padding: 0 0.5em 0.1em;
+  position: absolute;
+  top: 0.3rem;
+  right: 0;
 }
-.project-card:not(.project-soon) .code { position: absolute; top: 0.3rem; right: 0; }
 .project-card h3 { font-size: 2rem; line-height: 1.1; margin: 0 0 0.2rem; }
 .project-card p { color: var(--ink-soft); line-height: 1.45; margin-bottom: 0.6rem; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
@@ -320,16 +322,6 @@ html[data-theme="dark"] .dossier-row { border-bottom-color: #4A4580; }
 html[data-layout="all"] .project-grid { row-gap: 0.5rem; }
 html[data-layout="all"] .project-card p { line-height: 1.38; margin-bottom: 0.4rem; }
 html[data-layout="all"] .stack-groups { gap: 0.25rem; }
-.project-soon {
-  flex-direction: row;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.3rem 0.6rem;
-  outline: 3px dashed var(--shade);
-  outline-offset: -3px;
-}
-html[data-theme="dark"] .project-soon { outline-color: #4A4580; }
-.project-soon h3 { font-size: 1.6rem; margin: 0; color: var(--muted); }
 
 /* ---------- stack ---------- */
 
@@ -427,7 +419,6 @@ html[data-layout="tabs"] #contact .panel-body { gap: 1rem; padding: 1.4rem 1.2re
 
 @media (max-width: 560px) {
   html[data-layout="tabs"] .project-grid { grid-template-columns: 1fr; grid-template-rows: none; align-content: space-between; }
-  .project-soon:last-child { display: none; }
   .footer-extra { display: none; }
 }
 

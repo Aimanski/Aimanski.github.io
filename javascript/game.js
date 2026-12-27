@@ -25,6 +25,7 @@
     rentop: { place: 'Project Hall', where: 'A picture in the Project Hall', title: 'Rentopservices', text: ['A hotel booking and reservation website. It gives users a convenient and secure way to search for accommodations, make reservations, and complete online payments.'], list: ['Wordpress', 'Elementor', 'Motopress', 'Stripe', 'Paypal'], actions: [{ label: 'Visit website', href: 'https://www.rentopservices.com/' }] },
     weighapp: { place: 'Project Hall', where: 'A picture in the Project Hall', title: 'WeighApp', text: ['A mobile application for tracking daily calorie intake, with meal plan recommendations.'], list: ['TypeScript', 'Supabase', 'Javascript', 'Expo', 'React Native'], actions: [{ label: 'Screenshots', run: () => $('weighappGallery').click() }, { label: 'Visit website', href: 'https://weighapp.netlify.app/' }] },
     saltline: { place: 'Project Hall', where: 'A picture in the Project Hall', title: 'Saltline Stays', text: ['A direct booking website for vacation rentals. Guests search on a map, see live availability, hold their dates and check out in demo mode.', 'The database itself blocks double bookings, even when two people book at the same moment.'], list: ['Next.js', 'React', 'TypeScript', 'PostgreSQL'], actions: [{ label: 'Visit website', href: 'https://saltline-stays.vercel.app/' }, { label: 'View code', href: 'https://github.com/Aimanski/saltline-stays' }] },
+    loadout: { place: 'Project Hall', where: 'A picture in the Project Hall', title: 'Loadout', text: ['My own app store. Visitors play my games in the browser and download my Android apps.', 'I add everything from a private studio, which reads each app file and fills in its details for me.'], list: ['Next.js', 'React', 'TypeScript', 'PostgreSQL'], actions: [{ label: 'Visit website', href: 'https://loadout-eta-three.vercel.app/' }, { label: 'View code', href: 'https://github.com/Aimanski/loadout' }] },
     frameworks: { place: 'Scroll from a Mushroom', where: 'A mushroom in Bug Forest', title: 'Frameworks I use', text: ['These help me build faster:'], list: ['React Native', 'React', 'Bootstrap', 'Vue'] },
     tools: { place: 'Scroll from a Bug', where: 'A beetle in Bug Forest', title: 'Tools I reach for', text: ['Always in my backpack:'], list: ['VS Code', 'Trae', 'GitHub', 'Claude', 'Expo Go'] },
     drive: { place: 'Golden scroll', where: 'Guarded by The Final Bug', title: 'What drives me', text: ['I\'m passionate about writing clean code, solving problems, and creating reliable applications.', 'You just beat The Final Bug, so you know the feeling!'] },
@@ -71,13 +72,14 @@
       ]
     },
     hall: {
-      w: 450, name: 'Project Hall', door: 1310,
+      w: 550, name: 'Project Hall', door: 1310,
       things: [
         { x: 30, verb: 'Go outside', run: () => leave() },
         { x: 122, verb: 'Look', name: 'Rentopservices', top: 92, fact: 'rentop' },
         { x: 222, verb: 'Look', name: 'WeighApp', top: 92, fact: 'weighapp' },
         { x: 322, verb: 'Look', name: 'Saltline Stays', top: 92, fact: 'saltline' },
-        { x: 406, verb: 'Look', name: 'Coming soon', top: 70, run: talk('Coming soon...', 'Project Hall', ['Another empty frame, waiting for the next idea.']) }
+        { x: 422, verb: 'Look', name: 'Loadout', top: 92, fact: 'loadout' },
+        { x: 506, verb: 'Look', name: 'Coming soon', top: 70, run: talk('Coming soon...', 'Project Hall', ['Another empty frame, waiting for the next idea.']) }
       ]
     }
   };
@@ -409,7 +411,7 @@
       /* bed */
       R(c, '#5A3826', 352, y - 30, 5, 30); R(c, '#5A3826', 409, y - 18, 5, 18); R(c, '#7A4A2C', 356, y - 10, 54, 6); R(c, '#F4F6FF', 356, y - 15, 54, 6);
     } else {
-      R(c, '#5B4CD8', 84, y, 350, 8); R(c, '#FFC247', 84, y + 2, 350, 1);
+      R(c, '#5B4CD8', 84, y, 450, 8); R(c, '#FFC247', 84, y + 2, 450, 1);
       const frame = (x, w, h, top) => { R(c, '#2B1D10', x - w / 2 - 5, top - 5, w + 10, h + 10); R(c, '#D9A441', x - w / 2 - 4, top - 4, w + 8, h + 8); R(c, '#9C6B1E', x - w / 2 - 2, top - 2, w + 4, h + 4); };
       /* Rentopservices: a hotel */
       frame(122, 72, 50, y - 92); R(c, '#8CD0F0', 86, y - 92, 72, 50); disc(c, '#FFE27A', 148, y - 82, 5); R(c, '#4E9A51', 86, y - 50, 72, 8);
@@ -422,9 +424,15 @@
       frame(322, 72, 50, y - 92); R(c, '#F2A65A', 286, y - 92, 72, 50); R(c, '#F7C978', 286, y - 74, 72, 10); disc(c, '#FFF0B8', 306, y - 68, 6);
       R(c, '#2F7F96', 286, y - 64, 72, 22); [[290, 60, 12], [302, 56, 9], [288, 51, 10], [308, 47, 8]].forEach(([x, d, w]) => R(c, '#FFE27A', x, y - d, w, 1)); R(c, '#4A4266', 288, y - 72, 7, 8); R(c, '#4A4266', 290, y - 75, 3, 3);
       R(c, '#4E9A51', 324, y - 52, 34, 10); R(c, '#4E9A51', 318, y - 47, 6, 5); R(c, '#F4F6FF', 331, y - 66, 20, 14); for (let i = 0; i < 5; i++) R(c, '#14343B', 329 + i * 2, y - 68 - i * 2, 24 - i * 4, 2); R(c, '#FFC247', 334, y - 62, 4, 4); R(c, '#F1552F', 342, y - 61, 5, 9);
+      /* Loadout: a planet with a ship in orbit, beside two app icons */
+      frame(422, 72, 50, y - 92); R(c, '#FF6B45', 386, y - 92, 72, 50); [[391, 86], [430, 88], [452, 62], [394, 50], [426, 47], [440, 70]].forEach(([x, d]) => R(c, '#E2522E', x, y - d, 2, 2));
+      for (let i = 0; i < 24; i++) R(c, '#FFF3E0', 408 + Math.cos(i * Math.PI / 12) * 17, y - 67 + Math.sin(i * Math.PI / 12) * 17, 1, 1);
+      disc(c, '#3A1220', 408, y - 67, 10); R(c, '#6B2338', 400, y - 71, 17, 2); R(c, '#6B2338', 400, y - 65, 17, 2); disc(c, '#3A1220', 420, y - 79, 3); disc(c, '#FFF3E0', 420, y - 79, 1);
+      R(c, DARK, 434, y - 86, 18, 18); R(c, '#FFC52E', 435, y - 85, 16, 16); disc(c, '#3A1220', 439, y - 77, 3); disc(c, '#FFC52E', 439, y - 77, 1); disc(c, '#3A1220', 446, y - 77, 3); disc(c, '#FFC52E', 446, y - 77, 1);
+      R(c, DARK, 434, y - 64, 18, 18); R(c, '#3FA66B', 435, y - 63, 16, 16); R(c, '#FFFFFF', 442, y - 60, 2, 7); R(c, '#FFFFFF', 440, y - 55, 6, 1); R(c, '#FFFFFF', 441, y - 54, 4, 1); R(c, '#FFFFFF', 442, y - 53, 2, 1); R(c, '#FFFFFF', 439, y - 50, 8, 1);
       /* covered easel */
-      [406].forEach((x, i) => { R(c, '#7A4A2C', x - 16, y - 34, 3, 34); R(c, '#7A4A2C', x + 13, y - 34, 3, 34); R(c, '#5A3826', x - 20, y - 24, 40, 3); R(c, i ? '#C9B8E8' : '#E9ECF7', x - 19, y - 66, 38, 42); for (let f = 0; f < 5; f++) R(c, i ? '#A994D4' : '#C4C9DE', x - 16 + f * 8, y - 64, 2, 40 + (f % 2) * 3); R(c, '#5B4CD8', x - 3, y - 54, 7, 2); R(c, '#5B4CD8', x + 2, y - 52, 2, 5); R(c, '#5B4CD8', x - 1, y - 47, 3, 4); R(c, '#5B4CD8', x - 1, y - 41, 3, 3); });
-      [172, 272, 372].forEach(x => { R(c, '#3A3550', x - 1, 7, 2, 16); R(c, '#3A3550', x - 6, 22, 13, 3); R(c, '#FFE9A8', x - 4, 25, 9, 3); });
+      [506].forEach((x, i) => { R(c, '#7A4A2C', x - 16, y - 34, 3, 34); R(c, '#7A4A2C', x + 13, y - 34, 3, 34); R(c, '#5A3826', x - 20, y - 24, 40, 3); R(c, i ? '#C9B8E8' : '#E9ECF7', x - 19, y - 66, 38, 42); for (let f = 0; f < 5; f++) R(c, i ? '#A994D4' : '#C4C9DE', x - 16 + f * 8, y - 64, 2, 40 + (f % 2) * 3); R(c, '#5B4CD8', x - 3, y - 54, 7, 2); R(c, '#5B4CD8', x + 2, y - 52, 2, 5); R(c, '#5B4CD8', x - 1, y - 47, 3, 4); R(c, '#5B4CD8', x - 1, y - 41, 3, 3); });
+      [172, 272, 372, 472].forEach(x => { R(c, '#3A3550', x - 1, 7, 2, 16); R(c, '#3A3550', x - 6, 22, 13, 3); R(c, '#FFE9A8', x - 4, 25, 9, 3); });
     }
     return art;
   };
@@ -812,7 +820,7 @@
 
     if (night) {
       ctx.globalCompositeOperation = 'multiply'; R(ctx, room ? '#B9A6C8' : '#8482C4', 0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
-      if (room) { glow((room === 'house' ? 245 : 172) - ox, floorY - (room === 'house' ? 38 : 100), 46, '#FFC46A', 0.09); if (room === 'hall') [272, 372].forEach(x => glow(x - ox, floorY - 100, 46, '#FFC46A', 0.09)); }
+      if (room) { glow((room === 'house' ? 245 : 172) - ox, floorY - (room === 'house' ? 38 : 100), 46, '#FFC46A', 0.09); if (room === 'hall') [272, 372, 472].forEach(x => glow(x - ox, floorY - 100, 46, '#FFC46A', 0.09)); }
       else {
         [[315, -30], [375, -30], [1271, -35], [1349, -35]].forEach(([x, y]) => glow(x - ox, floorY + y, 20, '#FFB84A', 0.16));
         LAMPS.forEach(x => glow(x - ox, floorY - 44, 26, '#FFC46A', 0.13)); glow(2890 - ox, floorY - 8, 34 + Math.round(Math.sin(time * 9)), '#FF9A4A', 0.14);
